@@ -1,0 +1,42 @@
+{% if employees %}
+    <div class="table-responsive">
+        <table class="table table-hover table-sm">
+            <thead class="table-light">
+                <tr>
+                    <th>ФИО</th>
+                    <th>Должность</th>
+                    <th>Дата приёма</th>
+                    <th class="text-end">Зарплата</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for employee in employees %}
+                <tr>
+                    <td>
+                        <strong>{{ employee.second_name }}</strong><br>
+                        <small>{{ employee.first_name }} {{ employee.third_name }}</small>
+                    </td>
+                    <td>{{ employee.position }}</td>
+                    <td>{{ employee.date_of_employment|date:"d.m.Y" }}</td>
+                    <td class="text-end">
+                        {{ employee.salary|floatformat:2 }} ₽
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+            <tfoot>
+                <tr class="table-info">
+                    <td colspan="3" class="text-end"><strong>Итого:</strong></td>
+                    <td class="text-end">
+                        <strong>{{ employees|length }} сотрудник(ов)</strong>
+                    </td>
+                </tr>
+            </tfoot>
+        </table>
+    </div>
+{% else %}
+    <div class="text-center py-5">
+        <i class="bi bi-people" style="font-size: 3rem; color: #6c757d;"></i>
+        <p class="mt-3 text-muted">В данном подразделении нет сотрудников</p>
+    </div>
+{% endif %}
